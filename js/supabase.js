@@ -164,32 +164,16 @@ export async function createTrip({ name, startDate, endDate, creatorName }) {
 
     await ensureProfile(user.id, creatorName);
 
-    const { data: trip, error: tripError } = await client
-      .from('trips')
-      .insert({
-        name,
-        start_date: startDate || null,
-        end_date: endDate || null,
-        invite_code: inviteCode,
-      })
-      .select()
-      .single();
+    const { data: created, error: rpcError } = await client.rpc('create_trip_with_creator', {
+      p_name: name,
+      p_start_date: startDate || null,
+      p_end_date: endDate || null,
+      p_invite_code: inviteCode,
+      p_creator_name: creatorName,
+    });
 
-    if (tripError) throw new Error(tripError.message);
-
-    const { data: member, error: memberError } = await client
-      .from('trip_members')
-      .insert({
-        trip_id: trip.id,
-        display_name: creatorName,
-        user_id: user.id,
-      })
-      .select()
-      .single();
-
-    if (memberError) throw new Error(memberError.message);
-
-    return { trip, member };
+    if (rpcError) throw new Error(rpcError.message);
+    return created;
   }
 
   // Local demo mode (separate from cloud accounts)
