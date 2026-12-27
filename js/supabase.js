@@ -259,41 +259,13 @@ export async function joinTripWithCode({ inviteCode, displayName }) {
 
     await ensureProfile(user.id, displayName);
 
-    // Enforce one membership per user per trip (reuse existing if already a member)
-    const { data: existing } = await client
-      .from('trip_members')
-      .select('*')
-      .eq('trip_id', trip.id)
-      .eq('user_id', user.id)
-      .maybeSingle();
+    const { data: result, error: rpcError } = await client.rpc('join_trip_with_code', {
+      p_invite_code: code,
+      p_display_name: displayName,
+    });
 
-    if (existing) {
-      return { trip, member: existing, alreadyMember: true };
-    }
-
-    const { data: member, error } = await client
-      .from('trip_members')
-      .insert({
-        trip_id: trip.id,
-        display_name: displayName,
-        user_id: user.id,
-      })
-      .select()
-      .single();
-
-    if (error) {
-      if (error.code === '23505') {
-        const { data: retryMember } = await client
-          .from('trip_members')
-          .select('*')
-          .eq('trip_id', trip.id)
-          .eq('user_id', user.id)
-          .single();
-        return { trip, member: retryMember, alreadyMember: true };
-      }
-      throw new Error(error.message);
-    }
-    return { trip, member, alreadyMember: false };
+    if (rpcError) throw new Error(rpcError.message);
+    return result;
   }
 
   const db = readDemoDb();
