@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — TripTab</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container page-narrow">
+    <div class="page-header">
+      <h1 id="auth-title">Sign in to TripTab</h1>
+      <p class="muted" id="auth-subtitle">Sign in with your email and password to sync trips across devices.</p>
+    </div>
+
+    <div id="demo-notice" class="alert alert-info hidden">
+      TripTab is currently in <strong>Demo Mode</strong> (Supabase is not configured). Any trips you create are stored locally in this browser only and are separate from cloud accounts.
+    </div>
+
+    <div id="status-banner" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <div id="auth-card" class="card form-card">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tab-signin" class="btn btn-secondary btn-sm auth-tab active" role="tab" aria-selected="true">
+          Sign in
+        </button>
+        <button type="button" id="tab-signup" class="btn btn-secondary btn-sm auth-tab" role="tab" aria-selected="false">
+          Create account
+        </button>
+      </div>
+
+      <form id="auth-form" class="form-stack" novalidate>
+        <div class="form-group hidden" id="display-name-group">
+          <label for="auth-display-name">Display name <span class="required">*</span></label>
+          <input
+            type="text"
+            id="auth-display-name"
+            name="displayName"
+            placeholder="e.g., Aryan Sharma"
+            maxlength="60"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-email">Email address <span class="required">*</span></label>
+          <input
+            type="email"
+            id="auth-email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Password <span class="required">*</span></label>
+          <input
+            type="password"
+            id="auth-password"
+            name="password"
+            placeholder="At least 6 characters"
+            minlength="6"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <div class="form-actions">
+          <a href="index.html" class="btn btn-secondary">Back home</a>
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary">Sign in</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create a Trip — TripTab</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container page-narrow">
+    <div class="page-header">
+      <h1>Create a new trip</h1>
+      <p class="muted">Give your trip a name and add your own display name. You can invite friends on the next screen.</p>
+    </div>
+
+    <div id="status-banner" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <form id="create-trip-form" class="card form-card" novalidate>
+      <div class="form-group">
+        <label for="trip-name">Trip name <span class="required">*</span></label>
+        <input
+          type="text"
+          id="trip-name"
+          name="tripName"
+          placeholder="e.g., Goa Weekend, Tokyo Spring 2027"
+          maxlength="100"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="display-name">Your display name <span class="required">*</span></label>
+        <input
+          type="text"
+          id="display-name"
+          name="displayName"
+          placeholder="e.g., Sam"
+          maxlength="60"
+          required
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="start-date">Start date <span class="optional">(optional)</span></label>
+          <input type="date" id="start-date" name="startDate" />
+        </div>
+        <div class="form-group">
+          <label for="end-date">End date <span class="optional">(optional)</span></label>
+          <input type="date" id="end-date" name="endDate" />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a href="index.html" class="btn btn-secondary">Cancel</a>
+        <button type="submit" id="submit-btn" class="btn btn-primary">Create trip</button>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="js/create-trip.js"></script>
+</body>
+</html>

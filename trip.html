@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trip Overview — TripTab</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <div id="status-banner" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <div id="loading-state" class="card state-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading trip details...</p>
+    </div>
+
+    <div id="error-state" class="card state-card hidden">
+      <h2>Trip not found</h2>
+      <p id="error-message" class="muted">We could not load this trip. Check the link or create a new one.</p>
+      <div class="form-actions center">
+        <a href="index.html" class="btn btn-secondary">Back home</a>
+        <a href="create-trip.html" class="btn btn-primary">Create a trip</a>
+      </div>
+    </div>
+
+    <div id="trip-content" class="hidden">
+      <section class="trip-hero card">
+        <div>
+          <span class="badge" id="trip-dates">Flexible dates</span>
+          <h1 id="trip-name">Trip Name</h1>
+          <p class="muted" id="trip-subtitle">Shared trip workspace</p>
+        </div>
+        <div class="trip-hero-actions">
+          <a id="expenses-link" href="expenses.html" class="btn btn-primary">Track expenses</a>
+        </div>
+      </section>
+
+      <div class="trip-grid">
+        <!-- Left column: Invite + Members -->
+        <aside class="trip-sidebar">
+          <section class="card">
+            <h2>Invite friends</h2>
+            <p class="muted small">Share this link so your crew can join and see everything.</p>
+            <div class="invite-box">
+              <input type="text" id="invite-url" readonly aria-label="Shareable invite link" />
+              <button type="button" id="copy-invite-btn" class="btn btn-secondary btn-sm">Copy</button>
+            </div>
+            <p class="small muted">Invite code: <strong id="invite-code"></strong></p>
+          </section>
+
+          <section class="card">
+            <div class="section-header-inline">
+              <h2>Members</h2>
+              <span class="pill" id="member-count">0</span>
+            </div>
+            <ul id="members-list" class="members-list"></ul>
+            <p id="members-empty" class="muted small hidden">No members yet. Share the invite link above!</p>
+          </section>
+        </aside>
+
+        <!-- Right column: Search Places, Map, Saved Places -->
+        <section class="trip-main">
+          <div class="card">
+            <div class="section-header-inline">
+              <h2>Find places</h2>
+              <span class="pill pill-subtle" id="maps-mode-badge">Checking Maps...</span>
+            </div>
+            <form id="place-search-form" class="search-bar">
+              <input
+                type="search"
+                id="place-search-input"
+                placeholder="Search cafés, restaurants, attractions..."
+                aria-label="Search places"
+                required
+              />
+              <button type="submit" id="place-search-btn" class="btn btn-primary">Search</button>
+            </form>
+            <div id="search-results" class="places-list"></div>
+            <p id="search-empty" class="muted small hidden">No places found. Try another search like "coffee" or "museum".</p>
+          </div>
+
+          <div class="card">
+            <h2>Map</h2>
+            <div id="map" class="map-container" aria-label="Trip places map">
+              <div class="map-placeholder" id="map-placeholder">
+                <p>Map view loads here once places are added or Google Maps is configured.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-header-inline">
+              <h2>Saved places</h2>
+              <span class="pill" id="saved-places-count">0</span>
+            </div>
+            <div id="saved-places-list" class="places-list"></div>
+            <div id="saved-places-empty" class="empty-state hidden">
+              <p>No saved places yet. Search above to add cafés, restaurants, or attractions.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/trip.js"></script>
+</body>
+</html>
