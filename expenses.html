@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expenses — TripTab</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <div id="status-banner" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <div id="loading-state" class="card state-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading expenses...</p>
+    </div>
+
+    <div id="error-state" class="card state-card hidden">
+      <h2>Trip not found</h2>
+      <p id="error-message" class="muted">Select a trip first to view and add expenses.</p>
+      <div class="form-actions center">
+        <a href="index.html" class="btn btn-secondary">Back home</a>
+        <a href="create-trip.html" class="btn btn-primary">Create a trip</a>
+      </div>
+    </div>
+
+    <div id="expenses-content" class="hidden">
+      <section class="trip-hero card">
+        <div>
+          <span class="badge">Shared Expenses</span>
+          <h1 id="trip-name">Trip Expenses</h1>
+          <p class="muted">Total spent: <strong id="total-spent">₹0</strong></p>
+        </div>
+        <div class="trip-hero-actions">
+          <a id="back-to-trip-link" href="trip.html" class="btn btn-secondary">← Back to trip</a>
+        </div>
+      </section>
+
+      <div class="trip-grid">
+        <!-- Left: Add Expense Form -->
+        <section class="card">
+          <h2>Add an expense</h2>
+          <form id="add-expense-form" class="form-stack" novalidate>
+            <div class="form-group">
+              <label for="expense-description">Description <span class="required">*</span></label>
+              <input
+                type="text"
+                id="expense-description"
+                placeholder="e.g., Dinner at Fisherman's Wharf"
+                maxlength="120"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="expense-amount">Amount <span class="required">*</span></label>
+                <input
+                  type="number"
+                  id="expense-amount"
+                  step="0.01"
+                  min="0.01"
+                  placeholder="600"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="expense-currency">Currency</label>
+                <select id="expense-currency">
+                  <option value="INR">INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="JPY">JPY (¥)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="expense-payer">Paid by <span class="required">*</span></label>
+              <select id="expense-payer" required></select>
+            </div>
+
+            <div class="form-group">
+              <div class="section-header-inline">
+                <label>Split equally among <span class="required">*</span></label>
+                <button type="button" id="select-all-btn" class="btn-link small">Select all</button>
+              </div>
+              <div id="split-members-container" class="checkbox-grid"></div>
+              <p class="small muted" id="split-preview">Select members to preview each share.</p>
+            </div>
+
+            <button type="submit" id="add-expense-btn" class="btn btn-primary btn-block">Add expense</button>
+          </form>
+        </section>
+
+        <!-- Right: Balance Summary + Expense List -->
+        <div class="trip-main">
+          <section class="card">
+            <h2>Balance summary</h2>
+            <p class="muted small">Suggested settlements to make everyone even.</p>
+            <div id="balances-list" class="balances-list"></div>
+            <div id="balances-empty" class="empty-state hidden">
+              <p>All settled up! No one owes anything right now.</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-header-inline">
+              <h2>Expense history</h2>
+              <span class="pill" id="expense-count">0</span>
+            </div>
+            <div id="expenses-list" class="expenses-list"></div>
+            <div id="expenses-empty" class="empty-state hidden">
+              <p>No expenses recorded yet. Add your first shared expense on the left.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/expenses.js"></script>
+</body>
+</html>
